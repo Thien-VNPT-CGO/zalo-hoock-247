@@ -1,0 +1,44 @@
+{
+  "appId": "com.zalomultichat.staff",
+  "productName": "ZaloMultiChat Staff",
+  "artifactName": "ZaloMultiChat-NhanVien-Setup.${ext}",
+  "directories": {
+    "output": "release-staff"
+  },
+  "files": [
+    "staff-client/**/*",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "staff-client/main.cjs",
+    "name": "zalo-multi-chat-staff"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Zalo Multi Chat - Nhân viên",
+    "uninstallDisplayName": "Zalo Multi Chat - Nhân viên",
+    "deleteAppDataOnUninstall": false
+  },
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "Thien-VNPT-CGO",
+      "repo": "zalo-hoock-247",
+      "releaseType": "release"
+    }
+  ]
+}

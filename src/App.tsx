@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, Bell, Check, Monitor, Play, Settings2, ShieldCheck, Sparkles, Users, X } from 'lucide-react';
+import logoUrl from './assets/logo.png';
 import type {
   AppSettings,
   AppStateSnapshot,
@@ -255,6 +256,7 @@ export const App: React.FC = () => {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-slate-950 text-slate-300">
         <div className="flex items-center gap-3">
+          <img src={logoUrl} alt="" className="h-8 w-8 object-contain" />
           <div className="h-5 w-5 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
           <span className="text-sm">Đang khởi tạo Zalo Multi Chat...</span>
         </div>
@@ -336,9 +338,11 @@ export const App: React.FC = () => {
           ) : (
             <div className="flex h-full w-full items-center justify-center p-8">
               <div className="max-w-md text-center space-y-5">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-2xl font-bold text-white shadow-xl shadow-sky-500/25">
-                  Z
-                </div>
+                <img
+                  src={logoUrl}
+                  alt="Trung tâm quản lý mọi group Zalo"
+                  className="mx-auto h-16 w-16 object-contain drop-shadow-xl"
+                />
                 <div className="space-y-2">
                   <h2 className="text-xl font-bold text-white">
                     Chào mừng đến với Zalo Multi Chat

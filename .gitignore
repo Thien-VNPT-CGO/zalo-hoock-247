@@ -3,4 +3,5 @@ dist/
 dist-electron/
 dist-portal/
 release/
+release-staff/
 *.log

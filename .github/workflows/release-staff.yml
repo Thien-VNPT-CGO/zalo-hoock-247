@@ -1,0 +1,52 @@
+name: Publish Staff Client
+
+on:
+  push:
+    tags:
+      - 'staff-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Staff Client installer
+        run: npm run dist:staff -- --publish never
+
+      - name: Verify version matches tag
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $tag = "${{ github.ref_name }}"
+          if ($tag -ne "staff-v$($pkg.version)") {
+            throw "Tag $tag does not match package.json version $($pkg.version). Expected staff-v$($pkg.version)."
+          }
+          if (-not (Test-Path "release-staff/ZaloMultiChat-NhanVien-Setup.exe")) { throw "Missing installer" }
+          if (-not (Test-Path "release-staff/latest.yml")) { throw "Missing latest.yml" }
+          if (-not (Test-Path "release-staff/ZaloMultiChat-NhanVien-Setup.exe.blockmap")) { throw "Missing blockmap" }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Zalo Multi Chat - Nhân viên ${{ github.ref_name }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            release-staff/ZaloMultiChat-NhanVien-Setup.exe
+            release-staff/ZaloMultiChat-NhanVien-Setup.exe.blockmap
+            release-staff/latest.yml

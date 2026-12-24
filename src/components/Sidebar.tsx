@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Bell, Globe, Monitor, Plus, Search, Settings, Users, Wifi, WifiOff } from 'lucide-react';
+import logoUrl from '../assets/logo.png';
 import type {
   PortalInfo,
   ZaloPcInstance,
@@ -58,9 +59,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-800/90 px-4 py-3.5">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 font-bold text-white shadow-md shadow-sky-500/25">
-            Z
-          </div>
+          <img
+            src={logoUrl}
+            alt="Trung tâm quản lý mọi group Zalo"
+            className="h-9 w-9 shrink-0 rounded-xl object-contain drop-shadow"
+          />
           <div className="min-w-0">
             <h1 className="truncate text-sm font-bold text-white">Zalo Multi Chat</h1>
             <p className="text-[11px] text-slate-400">

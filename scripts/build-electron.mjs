@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { cpSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const hostBuild = spawnSync(
@@ -22,6 +22,8 @@ if (portalBuild.status !== 0) {
 }
 
 mkdirSync('dist-electron', { recursive: true });
+cpSync('assets/icon.png', 'dist-electron/icon.png');
+cpSync('assets/icon.ico', 'dist-electron/icon.ico');
 
 await Promise.all([
   build({

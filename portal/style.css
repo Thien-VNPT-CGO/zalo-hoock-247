@@ -63,27 +63,30 @@ body {
 }
 
 .brand-badge {
-  width: 58px;
-  height: 58px;
-  border-radius: 18px;
+  width: 64px;
+  height: 64px;
   margin: 0 auto 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: 800;
-  color: #fff;
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
-  box-shadow: 0 12px 35px rgba(14, 165, 233, 0.35);
+}
+
+.brand-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 24px rgba(14, 165, 233, 0.35));
 }
 
 .brand-badge.small {
   width: 36px;
   height: 36px;
-  border-radius: 11px;
-  font-size: 18px;
   margin: 0;
-  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+}
+
+.brand-badge.small img {
+  filter: drop-shadow(0 4px 12px rgba(14, 165, 233, 0.3));
 }
 
 .login-card h1 {
@@ -489,18 +492,20 @@ body {
 }
 
 .empty-icon {
-  width: 62px;
-  height: 62px;
+  width: 72px;
+  height: 72px;
   margin: 0 auto 16px;
-  border-radius: 19px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: 800;
-  color: #7dd3fc;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.empty-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 20px rgba(14, 165, 233, 0.3));
 }
 
 .empty-state h2 {

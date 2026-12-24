@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zalo Multi Chat - Nhân viên</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1220;
+        --panel: #121c31;
+        --border: #24324f;
+        --text: #e6edf7;
+        --muted: #93a4bd;
+        --accent: #3b82f6;
+        --accent-hover: #2f6fdd;
+        --danger: #f87171;
+        --success: #34d399;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 20% 15%, rgba(59, 130, 246, 0.18), transparent 45%),
+          radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
+          var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 500px;
+        padding: 32px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: rgba(18, 28, 49, 0.94);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .logo {
+        display: block;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        object-fit: contain;
+        filter: drop-shadow(0 6px 14px rgba(59, 130, 246, 0.35));
+      }
+      .brand-name {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .brand-sub {
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        line-height: 1.3;
+      }
+      .subtitle {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .error-box {
+        display: none;
+        margin-bottom: 18px;
+        padding: 11px 13px;
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        border-radius: 10px;
+        background: rgba(248, 113, 113, 0.1);
+        color: #fecaca;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .error-box.visible {
+        display: block;
+      }
+      label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      input[type='url'],
+      input[type='text'] {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+        background: #0c1528;
+        color: var(--text);
+        font-size: 14px;
+        font-family: inherit;
+      }
+      input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      }
+      .hint {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      button {
+        padding: 10px 18px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.6;
+      }
+      .primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+      .secondary {
+        border-color: var(--border);
+        background: transparent;
+        color: var(--text);
+      }
+      .secondary:hover:not(:disabled) {
+        background: rgba(148, 163, 184, 0.1);
+      }
+      .ghost {
+        border-color: transparent;
+        background: transparent;
+        color: var(--muted);
+      }
+      .ghost:hover:not(:disabled) {
+        color: var(--text);
+      }
+      .status {
+        min-height: 20px;
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      .status.ok {
+        color: var(--success);
+      }
+      .status.bad {
+        color: var(--danger);
+      }
+      .footer {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 11.5px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">
+        <img class="logo" src="logo.png" alt="Trung tâm quản lý mọi group Zalo" />
+        <div>
+          <div class="brand-name">Zalo Multi Chat</div>
+          <div class="brand-sub">Ứng dụng nhân viên</div>
+        </div>
+      </div>
+
+      <h1 id="title">Không kết nối được máy chủ</h1>
+      <p class="subtitle" id="subtitle">
+        Kiểm tra kết nối mạng hoặc nhờ quản trị viên kiểm tra máy chủ portal đang chạy.
+      </p>
+
+      <div class="error-box" id="error-box" role="alert"></div>
+
+      <label for="server-url">Địa chỉ máy chủ portal</label>
+      <input
+        id="server-url"
+        type="url"
+        inputmode="url"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="https://zalo-hub-247.duckdns.org"
+      />
+      <div class="hint">Địa chỉ do quản trị viên cung cấp, ví dụ https://zalo-hub-247.duckdns.org</div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="save-button">Lưu &amp; kết nối</button>
+        <button type="button" class="secondary" id="retry-button">Kết nối lại</button>
+        <button type="button" class="ghost" id="back-button">Quay lại</button>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <div class="footer">
+        <span id="version-label">Phiên bản --</span>
+        <button type="button" class="ghost" id="update-button" style="padding: 0; font-size: 11.5px">
+          Kiểm tra cập nhật
+        </button>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var el = function (id) {
+          return document.getElementById(id);
+        };
+        var state = { mode: 'offline', serverUrl: '', offlineError: '', appVersion: '', updateStatus: '' };
+        var busy = false;
+
+        function setStatus(message, kind) {
+          var box = el('status');
+          box.textContent = message || '';
+          box.className = 'status' + (kind ? ' ' + kind : '');
+        }
+
+        function render() {
+          var settingsMode = state.mode === 'settings';
+          el('title').textContent = settingsMode
+            ? 'Địa chỉ máy chủ portal'
+            : 'Không kết nối được máy chủ';
+          el('subtitle').textContent = settingsMode
+            ? 'Nhập địa chỉ portal do quản trị viên cung cấp. Ứng dụng sẽ tải giao diện làm việc từ máy chủ này.'
+            : 'Kiểm tra kết nối mạng hoặc nhờ quản trị viên kiểm tra máy chủ portal đang chạy. Ứng dụng sẽ tự kết nối lại khi máy chủ hoạt động.';
+          var errorBox = el('error-box');
+          if (!settingsMode && state.offlineError) {
+            errorBox.textContent = state.offlineError;
+            errorBox.classList.add('visible');
+          } else {
+            errorBox.textContent = '';
+            errorBox.classList.remove('visible');
+          }
+          var input = el('server-url');
+          if (document.activeElement !== input) input.value = state.serverUrl || '';
+          el('retry-button').textContent = settingsMode ? 'Kết nối lại' : 'Kết nối lại';
+          el('back-button').classList.toggle('hidden', !settingsMode);
+          el('version-label').textContent = 'Phiên bản ' + (state.appVersion || '--');
+          if (state.updateStatus) setStatus(state.updateStatus);
+        }
+
+        async function refresh() {
+          try {
+            var next = await window.staffClient.getState();
+            if (next) state = Object.assign({}, state, next);
+          } catch (error) {
+            setStatus('Không đọc được cấu hình ứng dụng.', 'bad');
+          }
+          render();
+        }
+
+        async function saveServer() {
+          if (busy) return;
+          var value = el('server-url').value.trim();
+          if (!value) {
+            setStatus('Vui lòng nhập địa chỉ máy chủ.', 'bad');
+            el('server-url').focus();
+            return;
+          }
+          busy = true;
+          el('save-button').disabled = true;
+          setStatus('Đang kết nối tới máy chủ...', '');
+          try {
+            var result = await window.staffClient.saveServerUrl(value);
+            if (!result || !result.ok) {
+              setStatus((result && result.error) || 'Địa chỉ máy chủ không hợp lệ.', 'bad');
+              busy = false;
+              el('save-button').disabled = false;
+            }
+          } catch (error) {
+            setStatus('Không lưu được địa chỉ máy chủ.', 'bad');
+            busy = false;
+            el('save-button').disabled = false;
+          }
+        }
+
+        async function retry() {
+          if (busy) return;
+          busy = true;
+          setStatus('Đang kết nối lại...', '');
+          try {
+            await window.staffClient.retry();
+          } catch (error) {
+            setStatus('Không thể kết nối lại.', 'bad');
+          }
+          busy = false;
+        }
+
+        async function goBack() {
+          try {
+            await window.staffClient.goBack();
+          } catch (error) {
+            setStatus('Không thể quay lại.', 'bad');
+          }
+        }
+
+        async function checkUpdate() {
+          if (busy) return;
+          busy = true;
+          el('update-button').disabled = true;
+          setStatus('Đang kiểm tra cập nhật...', '');
+          try {
+            var result = await window.staffClient.checkUpdate();
+            if (result && result.message) setStatus(result.message, result.ok ? 'ok' : 'bad');
+          } catch (error) {
+            setStatus('Không kiểm tra được cập nhật.', 'bad');
+          }
+          busy = false;
+          el('update-button').disabled = false;
+        }
+
+        el('save-button').addEventListener('click', saveServer);
+        el('retry-button').addEventListener('click', retry);
+        el('back-button').addEventListener('click', goBack);
+        el('update-button').addEventListener('click', checkUpdate);
+        el('server-url').addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            saveServer();
+          }
+        });
+
+        refresh();
+      })();
+    </script>
+  </body>
+</html>

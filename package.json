@@ -1,6 +1,6 @@
 {
   "name": "zalo-multi-chat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Công cụ quản lý nhiều Zalo PC với profile và proxy riêng, hiển thị trực tiếp trong tool",
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -12,7 +12,10 @@
     "dev": "npm run build:electron && concurrently -k -n VITE,ELECTRON -c cyan,green \"npm run dev:renderer\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 node scripts/launch-electron.mjs\"",
     "start": "npm run build && node scripts/launch-electron.mjs",
     "typecheck": "tsc --noEmit",
-    "dist": "npm run build && electron-builder --win"
+    "dist": "npm run build && electron-builder --win",
+    "start:staff": "node scripts/launch-staff.mjs",
+    "dist:staff:dir": "electron-builder --win --dir --config electron-builder.staff.json",
+    "dist:staff": "electron-builder --win --config electron-builder.staff.json"
   },
   "build": {
     "appId": "com.zalomultichat.app",
@@ -47,6 +50,7 @@
     }
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

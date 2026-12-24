@@ -53,17 +53,18 @@ let portalChain: Promise<void> = Promise.resolve();
 
 const APP_TITLE = 'Zalo Multi Chat — Quản lý nhiều Zalo PC';
 
+function createAppIcon(): Electron.NativeImage {
+  const icoPath = join(__dirname, 'icon.ico');
+  if (existsSync(icoPath)) {
+    const fromIco = nativeImage.createFromPath(icoPath);
+    if (!fromIco.isEmpty()) return fromIco;
+  }
+  const pngPath = join(__dirname, 'icon.png');
+  return existsSync(pngPath) ? nativeImage.createFromPath(pngPath) : nativeImage.createEmpty();
+}
+
 function createTrayIcon() {
-  // Crisp 16x16 blue circle icon encoded as inline SVG data URL
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-      <rect width="32" height="32" rx="8" fill="#0284c7"/>
-      <text x="16" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">Z</text>
-    </svg>
-  `.trim();
-  return nativeImage.createFromDataURL(
-    `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`,
-  );
+  return createAppIcon();
 }
 
 function buildSnapshot(): AppStateSnapshot {
@@ -119,6 +120,7 @@ function notifyAdminMissedAlert(alert: MessageAlert): void {
     const notification = new Notification({
       title: `Miss tin nhắn — ${alert.instanceName}`,
       body: `${alert.customerName}: ${alert.preview || '(không có nội dung)'}`,
+      icon: createAppIcon(),
       silent: false,
     });
     notification.on('click', () => {

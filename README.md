@@ -39,6 +39,13 @@
 - Nếu nhân viên trả lời trực tiếp trên cửa sổ quản trị của tool (không qua portal) thì cảnh báo không tự đóng — quản trị viên bấm **Đã xử lý**.
 - Khi chạy thử có thể đổi ngưỡng cảnh báo bằng biến môi trường `ZPC_MISS_THRESHOLD_MS` (mili giây, mặc định `900000` = 15 phút).
 
+## Ứng dụng nhân viên (Staff Client)
+
+- `staff-client/` là vỏ Electron nhỏ chỉ mở portal nhân viên trên máy chủ; không chứa Zalo PC, proxy, store hay quyền quản trị. Mặc định trỏ tới `https://zalo-hub-247.duckdns.org`; có thể đổi địa chỉ trong menu **Ứng dụng → Đổi địa chỉ máy chủ...** hoặc màn hình khi không kết nối được (lưu tại `%APPDATA%\ZaloMultiChatStaff\staff-client-config.json`). Mất kết nối sẽ tự thử lại mỗi 10 giây.
+- Khi portal trên máy chủ được cập nhật (`index.html`, `app.js`, `style.css`), ứng dụng tự tải lại giao diện trong khoảng 60 giây mà không cần cài lại (đổi chu kỳ bằng `ZPC_STAFF_PORTAL_CHECK_MS`, tối thiểu 10000).
+- Bản cài đặt tự kiểm tra bản mới qua GitHub Releases của repo `Thien-VNPT-CGO/zalo-hoock-247` (`electron-updater`), tự tải ngầm và hỏi khởi động lại (nếu chọn **Để sau** sẽ cài khi thoát app). Luồng phát hành tự động: tăng `version` trong `package.json`, commit/push, rồi tạo và push tag `staff-v<version>` (vd. `staff-v1.0.2`). GitHub Actions (`.github/workflows/release-staff.yml`) sẽ tự build bằng `npm run dist:staff`, kiểm tra tag khớp version và tạo GitHub Release (Latest) kèm `ZaloMultiChat-NhanVien-Setup.exe`, `.blockmap`, `latest.yml`. Chỉ dùng Releases cho bản nhân viên (bản admin `npm run dist` không đưa lên cùng mục latest). Có thể chạy thủ công workflow **Publish Staff Client** trong tab Actions.
+- Chia sẻ cho nhân viên: chỉ gửi file `release-staff\ZaloMultiChat-NhanVien-Setup.exe` (hoặc link GitHub Releases); không gửi bản admin trong `release/`. Chưa ký số nên Windows SmartScreen có thể cảnh báo khi cài.
+
 ## Cách chạy
 
 ```powershell
@@ -50,6 +57,11 @@ npm run dev
 
 # Đóng gói ra file cài đặt Windows (.exe) trong thư mục release/
 npm run dist
+
+# Ứng dụng nhân viên: chạy dev / build thử / đóng gói bản cài
+npm run start:staff
+npm run dist:staff:dir
+npm run dist:staff
 ```
 
 ## Dữ liệu & bản portable
