@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zalo Multi Chat — Portal nhân viên</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="login-screen" class="screen center">
+      <div class="login-card">
+        <div class="brand-badge">Z</div>
+        <h1>Zalo Multi Chat</h1>
+        <p class="muted">Portal nhân viên — đăng nhập để xem và thao tác Zalo PC được phân công</p>
+        <form id="login-form" autocomplete="off">
+          <label class="field">
+            <span>Tên đăng nhập</span>
+            <input id="login-username" name="username" type="text" autocomplete="username" placeholder="vd: nhanvien1" required />
+          </label>
+          <label class="field">
+            <span>Mật khẩu</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </label>
+          <p id="login-info" class="login-info hidden"></p>
+          <p id="login-error" class="error-box hidden"></p>
+          <button id="login-submit" type="submit" class="btn primary full">Đăng nhập</button>
+        </form>
+        <p class="login-note">Tài khoản do quản trị viên tạo trong ứng dụng Zalo Multi Chat.</p>
+      </div>
+    </div>
+
+    <div id="app-screen" class="screen hidden">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="brand-badge small">Z</div>
+          <div class="header-title">
+            <strong>Zalo Multi Chat</strong>
+            <span>Portal nhân viên</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <span id="shift-info" class="shift-badge" title="Giờ vào ca"></span>
+          <span id="conn-status" class="conn-badge connecting"><i></i><span>Đang kết nối</span></span>
+          <div class="noti-wrap">
+            <button id="noti-button" type="button" class="noti-button" title="Thông báo tin nhắn khách hàng" aria-label="Thông báo tin nhắn khách hàng">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="noti-count" class="noti-count hidden">0</span>
+            </button>
+            <div id="noti-panel" class="noti-panel hidden">
+              <div class="noti-panel-header">
+                <strong>Tin nhắn khách hàng</strong>
+                <button id="noti-read-all" type="button" class="noti-read-all">Đã xem</button>
+              </div>
+              <div id="noti-list" class="noti-list"></div>
+            </div>
+          </div>
+          <div class="user-chip">
+            <span id="user-display" class="user-name"></span>
+            <span id="user-username" class="user-account"></span>
+          </div>
+          <button id="logout-button" type="button" class="btn ghost small">Đăng xuất</button>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <aside class="instances-panel">
+          <div class="panel-heading">
+            <span>Zalo PC được phân công</span>
+            <span id="instance-count" class="count-pill">0</span>
+          </div>
+          <div id="instance-list" class="instance-list"></div>
+          <p class="panel-note">Bạn chỉ xem và thao tác được các Zalo PC được quản trị viên phân công.</p>
+        </aside>
+
+        <main class="viewer-area">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon">Z</div>
+            <h2>Chọn một Zalo PC để bắt đầu</h2>
+            <p>Chọn Zalo PC ở danh sách bên trái để xem và thao tác trực tiếp. Zalo PC cần đang được quản trị viên mở thì mới có hình ảnh.</p>
+          </div>
+
+          <section id="viewer-panel" class="viewer-panel hidden">
+            <div class="viewer-header">
+              <div class="viewer-title">
+                <span class="dot running" id="viewer-dot"></span>
+                <h2 id="viewer-name"></h2>
+                <span id="viewer-status" class="status-pill"></span>
+              </div>
+              <div class="viewer-actions">
+                <button id="focus-button" type="button" class="btn ghost small">Bật bàn phím</button>
+              </div>
+            </div>
+
+            <div id="stage" class="stage" tabindex="-1">
+              <div id="stage-placeholder" class="stage-placeholder">
+                <div class="spinner"></div>
+                <span id="stage-placeholder-text">Đang kết nối luồng hình ảnh...</span>
+              </div>
+              <img id="screen-image" class="screen-image hidden" alt="Màn hình Zalo PC" draggable="false" />
+              <div id="stage-hint" class="stage-hint">
+                <span class="hint-dot"></span>
+                <span id="stage-hint-text">Nhấn vào khung để điều khiển chuột &amp; bàn phím</span>
+              </div>
+              <textarea
+                id="keyboard-capture"
+                class="keyboard-capture"
+                aria-label="Bàn phím gửi tới Zalo PC"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              ></textarea>
+              <div id="stage-stopped" class="stage-stopped hidden">
+                <strong>Zalo PC đang dừng</strong>
+                <p>Quản trị viên chưa mở hoặc đã dừng Zalo PC này. Khi Zalo PC được mở lại, hình ảnh sẽ tự hiện tại đây.</p>
+              </div>
+            </div>
+
+            <div class="viewer-footer">
+              <span id="viewer-notice" class="viewer-notice"></span>
+              <span class="viewer-tip">Mẹo: bấm vào khung để gõ tiếng Việt, dán nội dung và dùng chuột như cửa sổ thật.</span>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
