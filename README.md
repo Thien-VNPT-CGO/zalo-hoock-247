@@ -46,6 +46,13 @@
 - Bản cài đặt tự kiểm tra bản mới qua GitHub Releases của repo `Thien-VNPT-CGO/zalo-hoock-247` (`electron-updater`), tự tải ngầm và hỏi khởi động lại (nếu chọn **Để sau** sẽ cài khi thoát app). Luồng phát hành tự động: tăng `version` trong `package.json`, commit/push, rồi tạo và push tag `staff-v<version>` (vd. `staff-v1.0.2`). GitHub Actions (`.github/workflows/release-staff.yml`) sẽ tự build bằng `npm run dist:staff`, kiểm tra tag khớp version và tạo GitHub Release (Latest) kèm `ZaloMultiChat-NhanVien-Setup.exe`, `.blockmap`, `latest.yml`. Chỉ dùng Releases cho bản nhân viên (bản admin `npm run dist` không đưa lên cùng mục latest). Có thể chạy thủ công workflow **Publish Staff Client** trong tab Actions.
 - Chia sẻ cho nhân viên: chỉ gửi file `release-staff\ZaloMultiChat-NhanVien-Setup.exe` (hoặc link GitHub Releases); không gửi bản admin trong `release/`. Chưa ký số nên Windows SmartScreen có thể cảnh báo khi cài.
 
+## Triển khai HTTPS qua VPS (`https://zalo-hub-247.duckdns.org`)
+
+- **Kiến trúc:** máy Windows chạy tool admin + portal cổng `8686` → `scripts/start-tunnel.ps1` giữ SSH reverse tunnel (`ssh -R 127.0.0.1:8686:127.0.0.1:8686`) lên VPS `root@103.167.89.125` (khóa `%USERPROFILE%\.ssh\umbomilk_vps`) → nginx trên VPS kết thúc HTTPS (Let's Encrypt) và proxy về `127.0.0.1:8686`, hỗ trợ WebSocket/stream.
+- **Tự chạy & tự nối lại:** script đã đăng ký trong `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` với tên `ZaloHubVpsTunnel` (tự chạy khi đăng nhập Windows, tự reconnect sau 5 giây khi mạng rơi/VPS restart, chỉ 1 tiến trình nhờ mutex). Log tại `%LOCALAPPDATA%\ZaloHub\tunnel.log`. Chạy tay: `powershell -ExecutionPolicy Bypass -File scripts\start-tunnel.ps1`.
+- **Phía VPS:** cấu hình nginx mẫu ở `deploy/nginx/zalo-hub-247.duckdns.org.conf` (đặt tại `/etc/nginx/sites-available/zalo-hub`, symlink sang `sites-enabled`). Chứng chỉ Let's Encrypt có hạn 90 ngày, `certbot.timer` tự gia hạn; hook `/etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh` reload nginx sau khi gia hạn. SSH server đã bật keepalive (`ClientAliveInterval 30`, `ClientAliveCountMax 3`) để dọn tunnel chết.
+- **Lưu ý:** portal trên máy Windows phải đang bật cổng `8686`, nếu không HTTPS sẽ trả `502 Bad Gateway`. Ảnh `/logo.png` hiện được nginx phục vụ trực tiếp từ `/var/www/zalo-hub-logo.png` (vì bản admin đang chạy có thể là bản cũ chưa có route logo); khi cập nhật logo cần copy lại file này, hoặc bỏ `location = /logo.png` khi bản admin mới đã chạy.
+
 ## Cách chạy
 
 ```powershell
