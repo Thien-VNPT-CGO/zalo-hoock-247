@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Zalo Multi Chat - Nhân viên (Staff Client).
+ * BỐI STORE - Nhân viên (Staff Client).
  *
  * Vỏ Electron nhỏ, chỉ mở portal nhân viên trên máy chủ qua HTTPS/HTTP.
  * Không chứa Zalo PC, proxy, store hay quyền quản trị. Toàn bộ giao diện và
@@ -281,7 +281,7 @@ function run() {
       height: 860,
       minWidth: 1024,
       minHeight: 680,
-      title: 'Zalo Multi Chat - Nhân viên',
+      title: 'BỐI STORE - Nhân viên',
       backgroundColor: '#0b1220',
       icon: loadStaffIcon(),
       autoHideMenuBar: true,

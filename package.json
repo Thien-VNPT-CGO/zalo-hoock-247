@@ -1,6 +1,6 @@
 {
   "name": "zalo-multi-chat",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Công cụ quản lý nhiều Zalo PC với profile và proxy riêng, hiển thị trực tiếp trong tool",
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -19,7 +19,7 @@
   },
   "build": {
     "appId": "com.zalomultichat.app",
-    "productName": "Zalo Multi Chat",
+    "productName": "BỐI STORE",
     "directories": {
       "output": "release"
     },
@@ -43,6 +43,8 @@
       ]
     },
     "nsis": {
+      "artifactName": "BoiStore-Setup-${version}.${ext}",
+      "shortcutName": "BỐI STORE",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,

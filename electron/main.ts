@@ -51,7 +51,7 @@ let quitCleanupStarted = false;
 let lastStageUpdate: ZaloPcStageUpdate | null = null;
 let portalChain: Promise<void> = Promise.resolve();
 
-const APP_TITLE = 'Zalo Multi Chat — Quản lý nhiều Zalo PC';
+const APP_TITLE = 'BỐI STORE — Quản lý nhiều Zalo PC';
 
 function createAppIcon(): Electron.NativeImage {
   const icoPath = join(__dirname, 'icon.ico');
@@ -94,7 +94,7 @@ function broadcastState(): void {
   mainWindow.webContents.send('app:state-changed', snapshot);
   mainWindow.setTitle(APP_TITLE);
   if (tray) {
-    tray.setToolTip('Zalo Multi Chat — Đang chạy');
+    tray.setToolTip('BỐI STORE — Đang chạy');
   }
 }
 
@@ -180,11 +180,11 @@ function applyZaloPcStage(): void {
 function createTray(): void {
   if (tray) return;
   tray = new Tray(createTrayIcon());
-  tray.setToolTip('Zalo Multi Chat');
+  tray.setToolTip('BỐI STORE');
 
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: 'Mở Zalo Multi Chat',
+      label: 'Mở BỐI STORE',
       click: () => {
         if (!mainWindow) return;
         if (mainWindow.isMinimized()) mainWindow.restore();

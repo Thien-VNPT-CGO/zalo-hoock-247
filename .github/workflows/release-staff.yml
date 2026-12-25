@@ -43,7 +43,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Zalo Multi Chat - Nhân viên ${{ github.ref_name }}
+          name: BỐI STORE - Nhân viên ${{ github.ref_name }}
           generate_release_notes: true
           make_latest: true
           files: |

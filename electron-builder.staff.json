@@ -1,6 +1,6 @@
 {
   "appId": "com.zalomultichat.staff",
-  "productName": "ZaloMultiChat Staff",
+  "productName": "BỐI STORE Nhân viên",
   "artifactName": "ZaloMultiChat-NhanVien-Setup.${ext}",
   "directories": {
     "output": "release-staff"
@@ -29,8 +29,8 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "Zalo Multi Chat - Nhân viên",
-    "uninstallDisplayName": "Zalo Multi Chat - Nhân viên",
+    "shortcutName": "BỐI STORE - Nhân viên",
+    "uninstallDisplayName": "BỐI STORE - Nhân viên",
     "deleteAppDataOnUninstall": false
   },
   "publish": [

@@ -1,4 +1,4 @@
-# Zalo Multi Chat
+# BỐI STORE
 
 Ứng dụng Desktop (Electron + React + TypeScript) giúp quản lý **nhiều instance Zalo PC** trên cùng một cửa sổ, mỗi instance có thư mục profile và proxy riêng, và được **nhúng trực tiếp vào khung chính của tool** để thao tác như cửa sổ Zalo PC thật.
 

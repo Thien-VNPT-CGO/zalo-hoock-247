@@ -258,7 +258,7 @@ export const App: React.FC = () => {
         <div className="flex items-center gap-3">
           <img src={logoUrl} alt="" className="h-8 w-8 object-contain" />
           <div className="h-5 w-5 animate-spin rounded-full border-2 border-sky-500 border-t-transparent" />
-          <span className="text-sm">Đang khởi tạo Zalo Multi Chat...</span>
+          <span className="text-sm">Đang khởi tạo BỐI STORE...</span>
         </div>
       </div>
     );
@@ -340,12 +340,12 @@ export const App: React.FC = () => {
               <div className="max-w-md text-center space-y-5">
                 <img
                   src={logoUrl}
-                  alt="Trung tâm quản lý mọi group Zalo"
+                  alt="BỐI STORE"
                   className="mx-auto h-16 w-16 object-contain drop-shadow-xl"
                 />
                 <div className="space-y-2">
                   <h2 className="text-xl font-bold text-white">
-                    Chào mừng đến với Zalo Multi Chat
+                    Chào mừng đến với BỐI STORE
                   </h2>
                   <p className="text-sm text-slate-400 leading-relaxed">
                     Quản lý nhiều Zalo PC với profile và proxy riêng, hiển thị trực tiếp trong

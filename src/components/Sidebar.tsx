@@ -61,11 +61,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src={logoUrl}
-            alt="Trung tâm quản lý mọi group Zalo"
+            alt="BỐI STORE"
             className="h-9 w-9 shrink-0 rounded-xl object-contain drop-shadow"
           />
           <div className="min-w-0">
-            <h1 className="truncate text-sm font-bold text-white">Zalo Multi Chat</h1>
+            <h1 className="truncate text-sm font-bold text-white">BỐI STORE</h1>
             <p className="text-[11px] text-slate-400">
               {zaloPcRunningCount}/{zaloPcCount} Zalo PC đang chạy
             </p>

@@ -60,7 +60,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div>
             <h2 className="text-lg font-semibold text-white">Cài đặt hệ thống</h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              Tùy chọn vận hành Zalo Multi Chat
+              Tùy chọn vận hành BỐI STORE
             </p>
           </div>
           <button
