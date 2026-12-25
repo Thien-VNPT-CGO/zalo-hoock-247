@@ -46,6 +46,11 @@
 - Bản cài đặt tự kiểm tra bản mới qua GitHub Releases của repo `Thien-VNPT-CGO/zalo-hoock-247` (`electron-updater`), tự tải ngầm và hỏi khởi động lại (nếu chọn **Để sau** sẽ cài khi thoát app). Luồng phát hành tự động: tăng `version` trong `package.json`, commit/push, rồi tạo và push tag `staff-v<version>` (vd. `staff-v1.0.2`). GitHub Actions (`.github/workflows/release-staff.yml`) sẽ tự build bằng `npm run dist:staff`, kiểm tra tag khớp version và tạo GitHub Release (Latest) kèm `ZaloMultiChat-NhanVien-Setup.exe`, `.blockmap`, `latest.yml`. Chỉ dùng Releases cho bản nhân viên (bản admin `npm run dist` không đưa lên cùng mục latest). Có thể chạy thủ công workflow **Publish Staff Client** trong tab Actions.
 - Chia sẻ cho nhân viên: chỉ gửi file `release-staff\ZaloMultiChat-NhanVien-Setup.exe` (hoặc link GitHub Releases); không gửi bản admin trong `release/`. Chưa ký số nên Windows SmartScreen có thể cảnh báo khi cài.
 
+## Tự động cập nhật bản admin
+
+- Bản cài admin kiểm tra bản mới khi mở app và mỗi 30 phút, tải ngầm rồi hỏi khởi động lại; chọn **Để sau** sẽ cài khi thoát hẳn app.
+- Phát hành: tăng `version` trong `package.json`, commit/push, rồi tạo và push tag `admin-v<version>`. Workflow `release-admin.yml` đưa file cài lên release `admin-latest` (không đánh dấu Latest, vì mục Latest dành cho bản nhân viên).
+
 ## Triển khai HTTPS qua VPS (`https://zalo-hub-247.duckdns.org`)
 
 - **Kiến trúc:** máy Windows chạy tool admin + portal cổng `8686` → `scripts/start-tunnel.ps1` giữ SSH reverse tunnel (`ssh -R 127.0.0.1:8686:127.0.0.1:8686`) lên VPS `root@103.167.89.125` (khóa `%USERPROFILE%\.ssh\umbomilk_vps`) → nginx trên VPS kết thúc HTTPS (Let's Encrypt) và proxy về `127.0.0.1:8686`, hỗ trợ WebSocket/stream.

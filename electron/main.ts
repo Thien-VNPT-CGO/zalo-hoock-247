@@ -27,6 +27,8 @@ import { AppStore } from './store';
 import { ZaloPcManager } from './zaloPcManager';
 import { ZaloPcWindowHost } from './zaloPcWindowHost';
 import { PortalServer } from './portalServer';
+import { startAutoUpdate } from './updater';
+import { autoUpdater } from 'electron-updater';
 
 // Keep userData path stable across dev & packaged runs so instances never reset
 app.setName('ZaloMultiChat');
@@ -297,6 +299,29 @@ async function createMainWindow(): Promise<void> {
   }
 }
 
+async function shutdownServices(): Promise<void> {
+  try {
+    await portalServer?.stop();
+  } catch {
+    // Ignore portal shutdown errors.
+  }
+  try {
+    await zaloPcManager?.shutdown();
+  } catch {
+    // Ignore Zalo PC shutdown errors.
+  }
+  zaloPcWindowHost?.shutdown();
+}
+
+async function restartAndInstallUpdate(): Promise<void> {
+  if (quitCleanupStarted) return;
+  isQuitting = true;
+  quitCleanupStarted = true;
+  await shutdownServices();
+  // Silent install, then relaunch.
+  autoUpdater.quitAndInstall(true, true);
+}
+
 function registerIpcHandlers(): void {
   ipcMain.handle('app:get-state', () => buildSnapshot());
 
@@ -459,6 +484,7 @@ if (hasSingleInstanceLock) {
   app.whenReady().then(async () => {
     registerIpcHandlers();
     await createMainWindow();
+    startAutoUpdate(() => mainWindow, restartAndInstallUpdate);
   });
 
   app.on('before-quit', (event) => {
@@ -467,17 +493,7 @@ if (hasSingleInstanceLock) {
     quitCleanupStarted = true;
     event.preventDefault();
     void (async () => {
-      try {
-        await portalServer?.stop();
-      } catch {
-        // Ignore portal shutdown errors.
-      }
-      try {
-        await zaloPcManager?.shutdown();
-      } catch {
-        // Ignore Zalo PC shutdown errors.
-      }
-      zaloPcWindowHost?.shutdown();
+      await shutdownServices();
       app.quit();
     })();
   });

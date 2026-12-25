@@ -1,0 +1,49 @@
+name: Publish Admin App
+
+on:
+  push:
+    tags:
+      - 'admin-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify version matches tag
+        shell: pwsh
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          if ("${{ github.ref_name }}" -ne "admin-v$($pkg.version)") {
+            throw "Tag ${{ github.ref_name }} does not match package.json version $($pkg.version)."
+          }
+
+      - name: Build admin installer
+        run: npm run dist -- --publish never
+
+      - name: Publish to the admin update channel
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: admin-latest
+          name: BỐI STORE - Admin ${{ github.ref_name }}
+          prerelease: true
+          make_latest: false
+          fail_on_unmatched_files: true
+          files: |
+            release/BoiStore-Setup-*.exe
+            release/BoiStore-Setup-*.exe.blockmap
+            release/latest.yml

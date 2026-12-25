@@ -1,6 +1,6 @@
 {
   "name": "zalo-multi-chat",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Công cụ quản lý nhiều Zalo PC với profile và proxy riêng, hiển thị trực tiếp trong tool",
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -42,6 +42,12 @@
         }
       ]
     },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/Thien-VNPT-CGO/zalo-hoock-247/releases/download/admin-latest"
+      }
+    ],
     "nsis": {
       "artifactName": "BoiStore-Setup-${version}.${ext}",
       "shortcutName": "BỐI STORE",
